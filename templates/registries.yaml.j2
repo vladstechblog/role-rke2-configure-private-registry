@@ -1,0 +1,12 @@
+mirrors:
+  {{ registry_dso_host }}:
+    endpoint:
+      - "{{ local_registry_url }}"
+  {{ registry1_dso_host }}:
+    endpoint:
+      - "{{ local_registry_url }}"
+
+configs:
+  "{{ local_registry_hostname }}":
+  tls:
+    ca_file: {{ ca_file_dest }}

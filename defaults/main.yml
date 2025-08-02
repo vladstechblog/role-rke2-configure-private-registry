@@ -1,0 +1,4 @@
+---
+# defaults file for test_role
+registry_dso_host: registry.dso.mil
+registry1_dso_host: registry1.dso.mil

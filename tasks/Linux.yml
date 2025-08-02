@@ -1,0 +1,42 @@
+---
+# Generic Linux tasks go here
+- name: Check variable definitions
+  ansible.builtin.assert:
+    that: "{{ var_name }} is defined"
+    msg: "{{ var_name }} is undefined"
+  loop:
+    - registry_dso_host
+    - registry1_dso_host
+    - local_registry_url
+    - local_registry_hostname
+    - local_registry_url
+    - path_to_local_ca_file
+    - ca_file_dest
+    - reg_config_file
+    - rke2_config_dir
+  loop_control:
+    loop_var: var_name
+
+- name: Ensure configuration directory exists
+  ansible.builtin.file:
+    path: "{{ rke2_config_dir }}"
+    owner: root
+    group: root
+    mode: 0750 # noqa: yaml[octal-values]
+    state: directory
+
+- name: Copy CA certificate
+  ansible.builtin.copy:
+    src: "{{ path_to_local_ca_file }}"
+    dest: "{{ ca_file_dest }}"
+    owner: root
+    group: root
+    mode: 0640 # noqa: yaml[octal-values]
+
+- name: Template registry config
+  ansible.builtin.template:
+    src: "{{ reg_config_file }}.j2"
+    dest: "{{ rke2_config_dir }}/{{ reg_config_file }}"
+    owner: root
+    group: root
+    mode: 0640 # noqa: yaml[octal-values]

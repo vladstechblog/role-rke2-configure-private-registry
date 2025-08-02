@@ -1,0 +1,4 @@
+# Generic Linux variables go here
+reg_config_file: registries.yaml
+rke2_config_dir: /etc/rancher/rke2
+ca_file_dest: "{{ rke2_config_dir }}/ca.pem"

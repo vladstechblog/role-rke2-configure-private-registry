@@ -1,0 +1,10 @@
+---
+- name: Converge
+  hosts: all
+  gather_facts: true
+  roles:
+  - role: role-rke2-configure-private-registry
+    registry_dso_host: registry1.dso.mil
+    local_registry_url: "https://cp01.homelab.local"
+    local_registry_hostname: cp01.rke2.mylocal
+    path_to_local_ca_file: "{{ playbook_dir }}/../../../../common_files/registry/tls/cacert.pem"
